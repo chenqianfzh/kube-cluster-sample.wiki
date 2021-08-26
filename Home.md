@@ -22,6 +22,7 @@ Then Go to the root folder of this repo.
 ## Application Setup
 
 ### context configuration
+Run
 ```
 kubectl create ns face
 
@@ -31,6 +32,7 @@ kubectl config use-context kube-face-cluster
 ```
 
 ### label the nodes
+Run
 ```
 kubectl label nodes  $(kubectl get nodes --no-headers | awk '{print $1}') local-pvc=true
 ```
