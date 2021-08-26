@@ -11,6 +11,19 @@ ENABLE_HOSTPATH_PROVISIONER=true hack/arktos-up.sh
 
 Note that "ENABLE_HOSTPATH_PROVISIONER=true" is a must. All the PV/PVC setup will fail if it is missing.
 
-2. Clone the repo of https://github.com/chenqianfzh/kube-cluster-sample.git, which is repo I forked with some fixes. 
+## Repo Clone
 
-Then Go to the root folder of the kube-cluster-sample repo
+Clone the repo of https://github.com/chenqianfzh/kube-cluster-sample.git, which is repo I forked with some fixes. 
+
+Then Go to the root folder of the kube-cluster-sample repo.
+
+## Application Setup
+
+### context configuration
+```
+kubectl create ns face
+
+kubectl config set-context kube-face-cluster --namespace=face
+
+kubectl config use-context kube-face-cluster
+```
