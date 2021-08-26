@@ -63,4 +63,22 @@ Verify that the MySql DB is up and running with the following command:
 mysql -ptcp -h127.0.0.1 -P3306 -uroot -ppassword123
 ```
 
-You should see an output sim
+You should see an output similar to the following:
+```
+mysql>
+mysql>
+mysql> show databases;
++--------------------+
+| Database           |
++--------------------+
+| information_schema |
+| kube               |
+| mysql              |
+| performance_schema |
++--------------------+
+4 rows in set (0.00 sec)
+mysql> exit
+Bye
+```
+
+
