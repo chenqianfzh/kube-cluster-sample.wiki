@@ -144,10 +144,11 @@ image sent to nsq
 ```
 
 Start a client console to mysql using command
-``
+```
+mysql -ptcp -h127.0.0.1 -P3306 -uroot -ppassword123
 ```
 
-You should get a similar output when you run the sql command as below:
+You should get a similar output when you run the sql command as below, which shows this request is processed:
 ```
 mysql> select * from kube.images;
 +----+------------------------------------------------------------------------------+--------+--------+
