@@ -11,7 +11,7 @@ Clone a repo of https://github.com/CentaurusInfra/arktos, and start a test Arkto
 ENABLE_HOSTPATH_PROVISIONER=true hack/arktos-up.sh
 ```
 
-Note that "ENABLE_HOSTPATH_PROVISIONER=true" is a must. All the PV/PVC won't work if it is missing.
+Note that "ENABLE_HOSTPATH_PROVISIONER=true" is a must. The PV/PVC won't work if it is missing.
 
 ## Repo Clone
 
