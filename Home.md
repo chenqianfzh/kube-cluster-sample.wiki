@@ -15,7 +15,7 @@ Note that "ENABLE_HOSTPATH_PROVISIONER=true" is a must. All the PV/PVC won't wor
 
 ## Repo Clone
 
-Clone the repo of https://github.com/chenqianfzh/kube-cluster-sample.git, which is repo I forked with some fixes. 
+Clone the repo of https://github.com/chenqianfzh/kube-cluster-sample.git, which is a repo I forked from https://github.com/Skarlso/kube-cluster-sample.git with some fixes. 
 
 Then Go to the root folder of this repo.
 
