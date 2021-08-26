@@ -127,7 +127,7 @@ kubectl get pods -n face
 
 You should see all the pods are in "Running" state.
 
-### End-to-End Verification
+## End-to-End Verification
 Run command
 ```
 curl -d '{"path":"/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg"}' http://127.0.0.1:8000/image/post
