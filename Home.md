@@ -132,7 +132,7 @@ curl -d '{"path":"/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognitio
 ```
 
 You should get a successful return like: 
-``
+```
 got path: {Path:/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg}
 got paths: {Paths:[{Path:/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg}]}
 image saved with id: 1
