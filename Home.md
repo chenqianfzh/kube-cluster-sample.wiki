@@ -27,3 +27,40 @@ kubectl config set-context kube-face-cluster --namespace=face
 
 kubectl config use-context kube-face-cluster
 ```
+
+### label the nodes
+```
+kubectl label nodes  $(kubectl get nodes --no-headers | awk '{print $1}') local-pvc=true
+```
+
+### set up the mysql DB
+
+Deploy the MySql deployment.
+
+```
+kubectl apply -f ./kube_files/secret.yaml
+
+kubectl create configmap db-bootstrap --from-file=database_setup.sql
+
+kubectl apply -f ./kube_files/face_recognition_pv_unknown.yaml
+
+kubectl apply -f ./kube_files/face_recognition_pv_known.yaml
+
+kubectl apply -f ./kube_files/face_recognition_pvc_unknown.yaml
+
+kubectl apply -f ./kube_files/face_recognition_pvc_known.yaml
+
+kubectl apply -f ./kube_files/mysql.yaml
+```
+
+Run the following command and keep it running
+```
+kubectl port-forward $(kubectl get pods -n face | grep mysql |  awk '{print $1}') 3306:3306
+```
+
+Verify that the MySql DB is up and running with the following command:
+```
+mysql -ptcp -h127.0.0.1 -P3306 -uroot -ppassword123
+```
+
+You should see an output sim
