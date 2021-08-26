@@ -143,7 +143,11 @@ image saved with id: 1
 image sent to nsq
 ```
 
-Connect to the mysql using command, you should get a similar output when you run the sql command as below:
+Start a client console to mysql using command
+``
+```
+
+You should get a similar output when you run the sql command as below:
 ```
 mysql> select * from kube.images;
 +----+------------------------------------------------------------------------------+--------+--------+
