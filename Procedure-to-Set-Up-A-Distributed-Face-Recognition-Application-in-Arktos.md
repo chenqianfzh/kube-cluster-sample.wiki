@@ -44,14 +44,6 @@ kubectl apply -f ./kube_files/secret.yaml
 
 kubectl create configmap db-bootstrap --from-file=database_setup.sql
 
-kubectl apply -f ./kube_files/face_recognition_pv_unknown.yaml
-
-kubectl apply -f ./kube_files/face_recognition_pv_known.yaml
-
-kubectl apply -f ./kube_files/face_recognition_pvc_unknown.yaml
-
-kubectl apply -f ./kube_files/face_recognition_pvc_known.yaml
-
 kubectl apply -f ./kube_files/mysql.yaml
 ```
 
@@ -99,6 +91,20 @@ Bye
 ```
 
 ### set up the other components
+First, set up the storage:
+```
+mkdir -p /tmp/known_people
+
+mkdir -p /tmp/unknown_people
+
+kubectl apply -f ./kube_files/face_recognition_pv_unknown.yaml
+
+kubectl apply -f ./kube_files/face_recognition_pv_known.yaml
+
+kubectl apply -f ./kube_files/face_recognition_pvc_unknown.yaml
+
+kubectl apply -f ./kube_files/face_recognition_pvc_known.yaml
+```
 Run the following commands and make sure they return successfully:
 ```
 kubectl apply -f ./kube_files/nsqlookup.yaml
