@@ -1,5 +1,3 @@
-# Procedure to Set Up A Distributed Face Recognition Application in Arktos
-
 Refer https://cheppers.com/deploying-distributed-face-recognition-application-kubernetes for the motivation/design of this application. Yet DON'T follow the instructions in that doc to set up the application. They are incomplete and there are errors.
 
 Do as follows.
