@@ -128,14 +128,14 @@ You should see all the pods are in "Running" state.
 ## End-to-End Verification
 Run command
 ```
-curl -d '{"path":"//unknown_people//unknown.jpg"}' http://127.0.0.1:8000/image/post
+curl -d '{"path":"/unknown_people/unknown.jpg"}' http://127.0.0.1:8000/image/post
 ```
 
 You should get a successful return like: 
 ```
-got path: {Path:/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg}
-got paths: {Paths:[{Path:/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg}]}
-image saved with id: 1
+got path: {Path:/unknown_people/unknown.jpg}              
+got paths: {Paths:[{Path:/unknown_people/unknown.jpg}]}                                          
+image saved with id: 1 
 image sent to nsq
 ```
 
@@ -147,12 +147,12 @@ mysql -ptcp -h127.0.0.1 -P3306 -uroot -ppassword123
 You should get a similar output when you run the sql command as below, which shows this request is processed:
 ```
 mysql> select * from kube.images;
-+----+------------------------------------------------------------------------------+--------+--------+
-| id | path                                                                         | person | status |
-+----+------------------------------------------------------------------------------+--------+--------+
-|  1 | /home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg  |     -1 |      0 |
-+----+------------------------------------------------------------------------------+--------+--------+
-1 rows in set (0.00 sec)
++----+------------------------------+--------+--------+
+| id | path                         | person | status |
++----+------------------------------+--------+--------+
+|  1 | /unknown_people/unknown.jpg |      1 |      1 |
++----+------------------------------+--------+--------+
+1 row in set (0.00 sec)
 ```
 
 
