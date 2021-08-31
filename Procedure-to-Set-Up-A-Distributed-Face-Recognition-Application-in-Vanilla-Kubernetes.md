@@ -90,6 +90,10 @@ mkdir -p /tmp/known_people
 
 mkdir -p /tmp/unknown_people
 
+yes | cp -rf ./face_recognition/known_people/* /tmp/known_people/
+
+yes | cp -rf ./face_recognition/unknown.jpg /tmp/unknown_people/
+
 kubectl apply -f ./kube_files/face_recognition_pv_unknown.yaml
 
 kubectl apply -f ./kube_files/face_recognition_pv_known.yaml
@@ -122,7 +126,7 @@ You should see all the pods are in "Running" state.
 ## End-to-End Verification
 Run command
 ```
-curl -d '{"path":"/home/ubuntu/go/src/k8s.io/kube-cluster-sample/face_recognition/unknown.jpg"}' http://127.0.0.1:8000/image/post
+curl -d '{"path":"//unknown_people//unknown.jpg"}' http://127.0.0.1:8000/image/post
 ```
 
 You should get a successful return like: 
