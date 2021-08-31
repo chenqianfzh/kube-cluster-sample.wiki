@@ -22,6 +22,8 @@ Then Go to the root folder of this repo.
 ### context configuration
 Run
 ```
+cp /var/run/kubernetes/admin.kubeconfig ~/.kube/config
+
 kubectl create ns face
 
 kubectl config set-context local-up-cluster --namespace=face
