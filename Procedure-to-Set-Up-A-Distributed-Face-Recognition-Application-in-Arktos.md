@@ -97,6 +97,10 @@ mkdir -p /tmp/known_people
 
 mkdir -p /tmp/unknown_people
 
+yes | cp -rf ./face_recognition/known_people/* /tmp/known_people/
+
+yes | cp -rf ./face_recognition/unknown.jpg /tmp/unknown_people/
+
 kubectl apply -f ./kube_files/face_recognition_pv_unknown.yaml
 
 kubectl apply -f ./kube_files/face_recognition_pv_known.yaml
