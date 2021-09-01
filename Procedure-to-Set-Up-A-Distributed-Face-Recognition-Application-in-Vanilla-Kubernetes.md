@@ -146,12 +146,14 @@ mysql -ptcp -h127.0.0.1 -P3306 -uroot -ppassword123
 
 You should get a similar output when you run the sql command as below, which shows this request is processed:
 ```
-mysql> select * from kube.images;
-+----+------------------------------+--------+--------+
-| id | path                         | person | status |
-+----+------------------------------+--------+--------+
-|  1 | /unknown_people/unknown.jpg |      1 |      1 |
-+----+------------------------------+--------+--------+
+mysql> use kube;
+
+mysql> select i.path, p.name from images i join person p where i.person = p.id;
++-----------------------------+----------+
+| path                        | name     |
++-----------------------------+----------+
+| /unknown_people/unknown.jpg | Hannibal |
++-----------------------------+----------+
 1 row in set (0.00 sec)
 ```
 
